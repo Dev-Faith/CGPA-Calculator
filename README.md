@@ -1,4 +1,4 @@
-# ECOTAMS Result Portal
+# ECOTEMS Result Portal
 
 An ND result-processing portal for a four-semester programme:
 

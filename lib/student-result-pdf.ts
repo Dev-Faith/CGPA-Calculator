@@ -53,7 +53,7 @@ export function fileSafe(value: string) {
   return value.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "");
 }
 
-export function referenceForStudent(student: ResultLetterStudent, refPrefix = "ECOTAMS/ACAD/") {
+export function referenceForStudent(student: ResultLetterStudent, refPrefix = "ECOTEMS/ACAD/") {
   const digits = student.matricNo.replace(/\D/g, "");
   const suffix = digits.slice(-6).padStart(6, "0");
   return `${refPrefix}${suffix.slice(0, 4)}/${suffix.slice(4) || "001"}`;

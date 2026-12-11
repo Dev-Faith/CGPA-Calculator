@@ -2,7 +2,7 @@
  * Loads the appropriate logo and returns it as a base64 data URL.
  * Works in both browser (fetch) and can be imported anywhere client-side.
  */
-export async function loadLogoDataUrl(institutionKey: string = "ECOTAMS"): Promise<string | null> {
+export async function loadLogoDataUrl(institutionKey: string = "ECOTEMS"): Promise<string | null> {
   try {
     const filename = institutionKey === "EIT" ? "/eit-logo.png" : "/ecotems-logo.png";
     const response = await fetch(filename);

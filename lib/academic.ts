@@ -17,7 +17,7 @@ export const GRADE_POINTS: Record<string, number> = {
   NR: 0,
 };
 
-export function levelForSemester(semester: number, institution: string = "ECOTAMS"): string {
+export function levelForSemester(semester: number, institution: string = "ECOTEMS"): string {
   if (!SEMESTERS.includes(semester as SemesterNumber)) {
     throw new Error("Semester must be a whole number from 1 to 4.");
   }
@@ -25,7 +25,7 @@ export function levelForSemester(semester: number, institution: string = "ECOTAM
   return semester <= 2 ? `${prefix}1` : `${prefix}2`;
 }
 
-export function semesterLabel(semester: number, institution: string = "ECOTAMS") {
+export function semesterLabel(semester: number, institution: string = "ECOTEMS") {
   const level = levelForSemester(semester, institution);
   const labels: Record<number, string> = {
     1: `Semester 1 · ${level}`,

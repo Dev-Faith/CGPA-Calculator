@@ -19,9 +19,9 @@ export interface DepartmentData {
   level?: string;
   /**
    * Institution key detected from the broadsheet header rows.
-   * "ECOTAMS" = current school name (National Diploma / ND)
+   * "ECOTEMS" = current school name (National Diploma / ND)
    * "EIT"     = old school name (National Innovation Diploma / NID)
-   * Defaults to "ECOTAMS" when absent.
+   * Defaults to "ECOTEMS" when absent.
    */
   institution?: string;
   courses: {

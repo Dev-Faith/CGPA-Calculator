@@ -7,6 +7,7 @@ import {
   validateSessionLabel,
 } from "@/lib/result-import";
 import { KNOWN_DEPT_CODES } from "@/lib/cgpa-calculator";
+import { getInstitution } from "@/lib/institution";
 import { isAdminSession } from "@/lib/session";
 
 const resultStatus = new Set(["DRAFT", "PUBLISHED", "ARCHIVED"]);
@@ -158,14 +159,15 @@ export async function POST(request: NextRequest) {
         });
         const version = (previous?.version ?? 0) + 1;
 
+        const institutionKey = getInstitution(importedDepartment.institution).key;
         const resultSet = await tx.resultSet.create({
           data: {
             departmentId: department.id,
             sessionId: session.id,
             semester,
-            level: levelForSemester(semester, importedDepartment.institution || "ECOTAMS"),
+            level: levelForSemester(semester, institutionKey),
             version,
-            institution: importedDepartment.institution || "ECOTAMS",
+            institution: institutionKey,
             source,
             status: "DRAFT",
           },

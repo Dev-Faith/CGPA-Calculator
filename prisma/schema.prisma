@@ -29,7 +29,7 @@ model ResultSet {
   level        String
   semester     Int
   version      Int          @default(1)
-  institution  String       @default("ECOTAMS")
+  institution  String       @default("ECOTEMS")
   status       String       @default("DRAFT") // DRAFT | PUBLISHED | ARCHIVED
   source       String       @default("UPLOAD") // UPLOAD | PASTE
   uploadedAt   DateTime     @default(now())

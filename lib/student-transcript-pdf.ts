@@ -35,9 +35,10 @@ async function createTranscriptPdf(
   const pageHeight = pdf.internal.pageSize.getHeight();
   const margin = 16;
   const issuedOn = formatDate(new Date());
-  const reference = referenceForStudent(student);
   const institutionKey = (department as { institution?: string } | null)?.institution;
   console.log("createStudentTranscriptPdf institutionKey:", institutionKey);
+  const institution = getInstitution(institutionKey);
+  const reference = referenceForStudent(student, institution.refPrefix);
 
   const verificationPayload = createVerificationPayload(
     student,
@@ -56,7 +57,7 @@ async function createTranscriptPdf(
 
   // Load logo and QR code in parallel
   const [logoDataUrl, qrResult] = await Promise.allSettled([
-    loadLogoDataUrl(institutionKey ?? undefined),
+    loadLogoDataUrl(institution.key),
     QRCode.toDataURL(verificationUrl, {
       errorCorrectionLevel: "L",
       margin: 0,
@@ -86,7 +87,6 @@ async function createTranscriptPdf(
 
   // School name
   pdf.setFontSize(16);
-  const institution = getInstitution((department as { institution?: string }).institution);
   pdf.text(institution.nameLine1, pageWidth / 2, logoY + logoSize + 8, { align: "center" });
   if (institution.nameLine2) {
     pdf.text(institution.nameLine2, pageWidth / 2, logoY + logoSize + 15, { align: "center" });
